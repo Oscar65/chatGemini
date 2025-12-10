@@ -16,15 +16,19 @@ except Exception as e:
     print("Asegúrate de que la variable GEMINI_API_KEY esté correctamente configurada.")
     exit()
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-2.5-flash"  # Modelo eficiente y apto para el nivel gratuito
 while True:
     try:
         PROMPT = input("Pregunta a Gemini:")
+
     except EOFError:
-        print()
+        print("\n\nPulsado CTRL+D. Termina el programa.")
+        break
+    except KeyboardInterrupt:
+        print("\n\nPulsado CTRL+C. Termina el programa.")
         break
     except Exception as e:
-        print(f"\nOcurrió un error inesperado: {e}")
+        print(f"\n\nOcurrió un error inesperado: {e}")
         break
 
     print(f"\n--- Generando respuesta con {MODEL_NAME} ---")
@@ -42,7 +46,7 @@ while True:
         print("-" * 30)
 
     except APIError as e:
-        print(f"\nError de la API de Gemini: {e}")
+        print(f"\n\nError de la API de Gemini: {e}")
         print("Esto podría deberse a que excediste el límite gratuito, clave incorrecta o problemas de red.")
     except Exception as e:
-        print(f"\nOcurrió un error inesperado: {e}")
+        print(f"\n\nOcurrió un error inesperado: {e}")
